@@ -26,6 +26,7 @@ const QUEJA_RATE_PAUSA = 0.001; // 0.1% acumulado de la corrida
 const QUEJA_ABS_MINIMA = 3; // no pausar por 1-2 quejas aisladas con pocos envios todavia
 const DELAY_ENTRE_ENVIOS_MS = 250;
 const FALLO_LOTE_ABORTAR_RATIO = 0.5; // si mas de la mitad del lote falla, asumimos caida transitoria
+const CUOTA_DIARIA_MAXIMA = 100; // tope del plan de Elastic Email - pisa cualquier schedule (default o por-run)
 
 // El contenedor corre en UTC, pero "9 a 18hs" tiene que ser hora Argentina -
 // todo el manejo de fecha/hora de la rampa pasa por estos helpers (nativo de
@@ -194,9 +195,10 @@ async function procesarRun(run) {
   const diaActual = (!ultimoLoteLocal || ultimoLoteLocal !== hoyLocal) ? run.dia_actual + 1 : run.dia_actual;
 
   const objetivoPrevio = objetivoAcumulado(diaActual - 1, schedule);
-  const cuotaHoy = diaActual <= schedule.length
+  const cuotaHoySchedule = diaActual <= schedule.length
     ? schedule[diaActual - 1]
     : Math.max(run.total_destinatarios - objetivoPrevio, 0); // "dia resto": todo lo que quede
+  const cuotaHoy = Math.min(cuotaHoySchedule, CUOTA_DIARIA_MAXIMA);
   const enviadosHoy = Math.max(run.enviados - objetivoPrevio, 0);
 
   // Cuanto del lote de hoy ya "toca" mandar segun la hora actual dentro de
@@ -382,7 +384,8 @@ function estimarProximoEnvio(envio, posicionGlobal) {
   let horaEstimadaMin = inicioMin;
   if (finMin > inicioMin) {
     const objetivoPrevio = objetivoAcumulado(dia - 1, schedule);
-    const cuotaDelDia = dia <= schedule.length ? schedule[dia - 1] : Math.max(envio.total_destinatarios - objetivoPrevio, 1);
+    const cuotaDelDiaSchedule = dia <= schedule.length ? schedule[dia - 1] : Math.max(envio.total_destinatarios - objetivoPrevio, 1);
+    const cuotaDelDia = Math.min(cuotaDelDiaSchedule, CUOTA_DIARIA_MAXIMA);
     const fraccion = Math.min(Math.max((posicionGlobal - objetivoPrevio) / cuotaDelDia, 0), 1);
     horaEstimadaMin = inicioMin + fraccion * (finMin - inicioMin);
   }

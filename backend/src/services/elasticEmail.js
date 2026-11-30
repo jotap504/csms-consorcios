@@ -76,6 +76,13 @@ async function enviarViaElasticEmail({
 
   if (response.status >= 400 && response.status < 500) {
     const detalle = await response.text().catch(() => '');
+    // "no_emails_for_campaign" = tope diario del plan agotado, no una
+    // direccion mala - es transitorio (vuelve a andar al dia siguiente o al
+    // subir el plan), asi que NO se marca fallido el destinatario: se trata
+    // como caida transitoria (ver ElasticEmailPermanentError en campaniaRamp.js).
+    if (detalle.includes('no_emails_for_campaign') || /plan limit/i.test(detalle)) {
+      throw new Error(`Elastic Email: tope del plan agotado (${detalle})`);
+    }
     throw new ElasticEmailPermanentError(`Elastic Email rechazo el envio a ${to}: ${response.status} ${detalle}`);
   }
   if (!response.ok) {
