@@ -120,7 +120,7 @@ function Hero() {
   const en = language === 'en';
   return (
     <section id="inicio">
-      <h1 className="sr-only">{en ? 'Electric vehicle charging management system' : 'Sistema de gestión de carga de vehículos eléctricos'}</h1>
+      <h1 className="sr-only">{en ? 'Electric vehicle charging infrastructure for buildings in Buenos Aires (CABA and GBA)' : 'Infraestructura de carga de vehículos eléctricos para edificios y consorcios de CABA y GBA'}</h1>
       <ShaderHero
         stages={[
           { text: en ? 'Have you bought, or are you considering buying, an electric car?' : '¿Compraste o estás por comprar un auto eléctrico?' },
@@ -682,7 +682,8 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col items-center gap-3 sm:items-start">
           <Logo alt="BILON Smart Buildings" className="h-7 w-auto" />
-          <p className="text-xs text-[var(--lp-muted)]">Av. San Martin 5060</p>
+          <p className="text-xs text-[var(--lp-muted)]">Av. San Martin 5060, CABA</p>
+          <p className="text-xs text-[var(--lp-muted)]">{language === 'en' ? 'Serving buildings in Buenos Aires City and Greater Buenos Aires (CABA & GBA)' : 'Atendemos edificios y consorcios de CABA y GBA'}</p>
           <p className="text-xs text-[var(--lp-muted)]">
             <a href="mailto:bilonpresupuestos@gmail.com" className="hover:underline">bilonpresupuestos@gmail.com</a>
           </p>
@@ -786,24 +787,9 @@ function ChatWidget() {
 }
 
 export default function Landing() {
-  useEffect(() => {
-    const canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    canonical.href = 'https://bilon.com.ar/';
-    const schema = document.createElement('script');
-    schema.type = 'application/ld+json';
-    schema.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'BILON Smart Buildings',
-      url: 'https://bilon.com.ar/',
-      logo: 'https://bilon.com.ar/logo.png',
-      email: 'bilonpresupuestos@gmail.com',
-      sameAs: SOCIALS.map(({ href }) => href),
-    });
-    document.head.append(canonical, schema);
-    return () => { canonical.remove(); schema.remove(); };
-  }, []);
+  // Canonical y JSON-LD (LocalBusiness/ProfessionalService) ahora estan
+  // estaticos en index.html - asi los ven tambien bots que no corren JS
+  // (WhatsApp, LinkedIn, Facebook preview). Antes se inyectaban aca por JS.
   return (
     <div className="landing min-h-dvh">
       <Nav />
