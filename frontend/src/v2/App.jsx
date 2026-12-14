@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Gauge, PlugZap, Split, ClipboardCheck, MessageCircle, Check } from 'lucide-react';
 import Simulador from './Simulador.jsx';
 import Calculadora from './Calculadora.jsx';
+import Escena from './Escena.jsx';
 import foto from './tester.webp';
 
 const WHATSAPP = '5491167258498';
@@ -25,6 +26,27 @@ const PASOS = [
   ['Medición por usuario', 'Cada uno paga lo que consume, sin cargarlo a las expensas comunes.'],
   ['Balanceo en tiempo real', 'La potencia libre se reparte sola entre los autos conectados, con respaldo 4G.'],
 ];
+
+const PATENTADOS = [['2024', 500, '500'], ['2025', 1300, '1.300'], ['2026, parcial', 6700, '6.700']];
+
+// Anima cada bloque [data-anim] cuando entra en pantalla. Sin JS, todo queda visible.
+function useAparicion() {
+  useEffect(() => {
+    const io = new IntersectionObserver((entradas) => {
+      entradas.filter((e) => e.isIntersecting).forEach((e) => {
+        e.target.classList.remove('oculto');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('[data-anim]').forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add('oculto');
+        io.observe(el);
+      }
+    });
+    return () => io.disconnect();
+  }, []);
+}
 
 function Formulario({ servicio, setServicio }) {
   const [form, setForm] = useState({ nombre: '', email: '', telefono: '', edificio: '', ubicacion: '', mensaje: '' });
@@ -86,6 +108,7 @@ function Formulario({ servicio, setServicio }) {
 
 export default function App() {
   const [servicio, setServicio] = useState('balanceo');
+  useAparicion();
   const pedir = (id) => () => {
     setServicio(id);
     document.getElementById('contacto').scrollIntoView();
@@ -122,9 +145,7 @@ export default function App() {
               ))}
             </ul>
           </div>
-          <figure className="portada-foto">
-            <img src={foto} alt="Equipo de prueba conectado a un punto de carga para vehículos eléctricos" width="1024" height="1024" fetchPriority="high" />
-          </figure>
+          <Escena />
         </section>
 
         <a className="aviso" href="#ley">
@@ -138,7 +159,7 @@ export default function App() {
               <p>El balanceo de carga es lo que nos diferencia: mide lo que el edificio está usando y reparte solo lo que sobra. Probalo.</p>
             </div>
             <Simulador />
-            <ol className="pasos">
+            <ol className="pasos" data-anim="pasos">
               {PASOS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
             </ol>
             <button type="button" className="boton boton-claro" onClick={pedir('balanceo')}>Pedir propuesta para mi edificio</button>
@@ -157,7 +178,7 @@ export default function App() {
         </section>
 
         <section className="bloque">
-          <div className="ancho-max dos">
+          <div className="ancho-max dos" data-anim="listas">
             <article>
               <h2>Estudio de potencia</h2>
               <p>Antes de comprar nada, medimos. Sabés cuánta potencia hay libre, cuántos autos entran hoy y qué habría que cambiar para sumar más.</p>
@@ -182,7 +203,7 @@ export default function App() {
         </section>
 
         <section id="testeo" className="testeo">
-          <figure><img src={foto} alt="Tomas del equipo de prueba para conectores de carga" loading="lazy" width="1024" height="1024" /></figure>
+          <figure data-anim="foto"><img src={foto} alt="Tomas del equipo de prueba para conectores de carga" loading="lazy" width="1024" height="1024" /></figure>
           <div>
             <h2>Testeamos tu wallbox funcionando</h2>
             <p>Conectamos un equipo de prueba en el lugar del auto y verificamos que el wallbox inicie la carga y entregue energía, sin necesidad de tener el vehículo.</p>
@@ -201,11 +222,19 @@ export default function App() {
               <h2>Buenos Aires quiere edificios preparados para autos eléctricos</h2>
               <p>En diciembre de 2026 la Legislatura porteña aprobó el proyecto en primera lectura, con 54 votos a favor y ninguno en contra. <b>Todavía no es ley ni está vigente.</b></p>
             </div>
-            <ol className="tramite">
+            <ol className="tramite" data-anim="tramite">
               <li className="hecho"><b>Primera lectura</b><span>Aprobada</span></li>
               <li><b>Audiencia pública</b><span>Pendiente</span></li>
               <li><b>Segunda lectura</b><span>Pendiente</span></li>
             </ol>
+            <figure className="patentados" data-anim="barras">
+              <figcaption><h3>Autos 100 % eléctricos patentados en Argentina</h3><p>Cifras citadas al tratar el proyecto en la Legislatura.</p></figcaption>
+              <ul>
+                {PATENTADOS.map(([anio, valor, texto]) => (
+                  <li key={anio}><b>{texto}</b><i style={{ height: `${(valor / 6700) * 140}px` }} /><span>{anio}</span></li>
+                ))}
+              </ul>
+            </figure>
             <div className="tres">
               <article>
                 <h3>Edificios nuevos</h3>
