@@ -28,8 +28,6 @@ const PASOS = [
   ['Balanceo en tiempo real', 'La potencia libre se reparte sola entre los autos conectados, con respaldo 4G.'],
 ];
 
-const PATENTADOS = [['2024', 500, '500'], ['2025', 1300, '1.300'], ['2026, parcial', 6700, '6.700']];
-
 // Anima cada bloque [data-anim] cuando entra en pantalla. Sin JS, todo queda visible.
 function useAparicion() {
   useEffect(() => {
@@ -152,7 +150,7 @@ export default function App() {
         </section>
 
         <a className="aviso" href="#ley">
-          <b>Media sanción en la Ciudad:</b> los edificios nuevos tendrían que quedar preparados para cargar en todas las cocheras. <u>Qué cambia para tu consorcio</u>
+          <b>Media sanción:</b> cocheras listas para cargar en edificios nuevos. <u>Ver</u>
         </a>
 
         <section id="balanceo" className="bloque oscuro">
@@ -223,42 +221,26 @@ export default function App() {
         <section id="ley" className="bloque gris">
           <div className="ancho-max">
             <div className="titulo">
-              <h2>Buenos Aires quiere edificios preparados para autos eléctricos</h2>
-              <p>En diciembre de 2026 la Legislatura porteña aprobó el proyecto en primera lectura, con 54 votos a favor y ninguno en contra. <b>Todavía no es ley ni está vigente.</b></p>
+              <h2>Ley de cargadores: media sanción</h2>
+              <p><b>Todavía no está vigente.</b> Si se aprueba, en la Ciudad:</p>
             </div>
-            <ol className="tramite" data-anim="tramite">
-              <li className="hecho"><b>Primera lectura</b><span>Aprobada</span></li>
-              <li><b>Audiencia pública</b><span>Pendiente</span></li>
-              <li><b>Segunda lectura</b><span>Pendiente</span></li>
-            </ol>
-            <figure className="patentados" data-anim="barras">
-              <figcaption><h3>Autos 100 % eléctricos patentados en Argentina</h3><p>Cifras citadas al tratar el proyecto en la Legislatura.</p></figcaption>
-              <ul>
-                {PATENTADOS.map(([anio, valor, texto]) => (
-                  <li key={anio}><b>{texto}</b><i style={{ height: `${(valor / 6700) * 140}px` }} /><span>{anio}</span></li>
-                ))}
-              </ul>
-            </figure>
             <div className="tres">
               <article>
                 <h3>Edificios nuevos</h3>
-                <p>Los residenciales tendrían que incluir la preinstalación eléctrica en el 100 % de las cocheras. En los no residenciales con más de 10 lugares, el alcance lo fijaría la reglamentación.</p>
+                <p>Todas las cocheras residenciales preparadas para cargar.</p>
               </article>
               <article>
-                <h3>Edificios ya construidos</h3>
-                <p>Adaptarse sería voluntario, salvo que se renueve por completo la instalación eléctrica. El proyecto prevé incentivos para los consorcios que se adelanten.</p>
+                <h3>Edificios actuales</h3>
+                <p>Adaptarse es voluntario, salvo que se renueve toda la instalación eléctrica.</p>
               </article>
               <article>
-                <h3>Si querés tu propio cargador</h3>
-                <p>Lo pedirías a la administración, que tendría 30 días hábiles para entregar un Informe de Capacidad Eléctrica. Después presentás un proyecto firmado por un profesional, y las objeciones solo podrían ser técnicas. Los costos y el consumo corren por tu cuenta.</p>
+                <h3>Tu cargador</h3>
+                <p>Lo pedís al consorcio y lo pagás vos. Solo pueden objetarlo por motivos técnicos.</p>
               </article>
             </div>
-            <div className="ley-cta">
-              <p>El punto de partida es saber cuánta potencia tiene tu edificio. Eso lo podemos medir hoy, sin esperar a la ley.</p>
-              <button type="button" className="boton" onClick={pedir('estudio')}>Pedir estudio de potencia</button>
-            </div>
+            <button type="button" className="boton" onClick={pedir('estudio')}>Pedir estudio de potencia</button>
             <p className="nota">
-              Resumen informativo al 14 de diciembre de 2026; el texto puede cambiar antes de la sanción. Fuentes:{' '}
+              Al 14/12/2026, puede cambiar. Fuentes:{' '}
               <a href="https://www.infobae.com/politica/2026/12/11/la-legislatura-portena-tratara-un-proyecto-que-propone-preparar-las-cocheras-de-los-edificios-para-los-autos-electricos/" target="_blank" rel="noreferrer">Infobae</a> y{' '}
               <a href="https://parabrisas.perfil.com/noticias/autos/los-edificios-de-buenos-aires-deberan-prepararse-para-instalar-cargadores-de-autos-electricos-ley.phtml" target="_blank" rel="noreferrer">Parabrisas</a>.
             </p>

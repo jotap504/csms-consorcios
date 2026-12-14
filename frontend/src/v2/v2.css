@@ -148,16 +148,10 @@ select, .form input, .form textarea { width: 100%; min-height: 46px; padding: .5
 .testeo p { margin-top: 1rem; color: #c3d3ea; }
 .testeo .lista li { border-color: #2b4a78; }
 
-.tramite { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 2.5rem; }
-.tramite li { padding-top: .9rem; border-top: 6px solid #b6c2d1; }
-.tramite li.hecho { border-color: var(--azul); }
-.tramite b, .tramite span { display: block; padding-right: .5rem; }
-.tramite span { font-size: .875rem; color: var(--texto-suave); }
 .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .tres article { padding-top: 1rem; border-top: 2px solid var(--tinta); }
 .tres p { margin-top: .6rem; color: var(--texto-suave); }
-.ley-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding: 1.5rem; border-radius: 10px; background: var(--blanco); }
-.ley-cta p { max-width: 52ch; font-weight: 600; }
+.tres + .boton { margin-top: 2rem; }
 
 .contacto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .contacto > div > p { margin-block: 1rem; color: var(--texto-suave); }
@@ -268,13 +262,6 @@ body:has(.cuestionario[open]) { overflow: hidden; }
 .escena-pie { font-size: .75rem; color: #a9bcd8; }
 
 /* grafico de patentamientos */
-.patentados { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; margin-bottom: 2.5rem; padding: 1.5rem; border-radius: 10px; background: var(--blanco); }
-.patentados figcaption { max-width: 24rem; }
-.patentados figcaption p { margin-top: .5rem; color: var(--texto-suave); font-size: .9rem; }
-.patentados ul { display: flex; align-items: flex-end; gap: clamp(.75rem, 3vw, 2rem); }
-.patentados li { display: grid; justify-items: center; gap: .3rem; width: 78px; text-align: center; font-variant-numeric: tabular-nums; }
-.patentados i { width: 100%; background: var(--azul); transform-origin: bottom; transition: transform 700ms var(--salida); }
-.patentados span { font-size: .8rem; color: var(--texto-suave); }
 
 /* movimiento */
 @keyframes entra { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
@@ -297,12 +284,6 @@ body:has(.cuestionario[open]) { overflow: hidden; }
 .oculto .lista li { opacity: 0; transform: translateX(-16px); }
 .testeo figure[data-anim] { clip-path: inset(0); transition: clip-path 800ms var(--salida); }
 .testeo figure.oculto { clip-path: inset(0 70% 0 0); }
-.tramite li { position: relative; }
-.tramite li.hecho::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 6px; background: #b6c2d1; transform: scaleX(0); transform-origin: right; transition: transform 900ms var(--salida); }
-.tramite.oculto li.hecho::before { transform: scaleX(1); }
-.patentados.oculto i { transform: scaleY(0); }
-.patentados li:nth-child(2) i { transition-delay: 150ms; }
-.patentados li:nth-child(3) i { transition-delay: 300ms; }
 
 @media (hover: hover) and (pointer: fine) {
   .pedidos button:hover svg { transform: scale(1.15); }
