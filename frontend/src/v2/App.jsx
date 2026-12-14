@@ -185,11 +185,11 @@ export default function App() {
           <figure><img src={foto} alt="Tomas del equipo de prueba para conectores de carga" loading="lazy" width="1024" height="1024" /></figure>
           <div>
             <h2>Testeamos tu wallbox funcionando</h2>
-            <p>Con equipos de prueba para conectores Tipo 2 y Tesla simulamos un auto conectado y verificamos que el cargador responda como corresponde, sin necesidad de tener el vehículo.</p>
+            <p>Conectamos un equipo de prueba en el lugar del auto y verificamos que el wallbox inicie la carga y entregue energía, sin necesidad de tener el vehículo.</p>
             <ul className="lista">
-              <li>Comunicación entre cargador y vehículo</li>
-              <li>Tensión en el conector y puesta a tierra</li>
-              <li>Corte de seguridad ante una falla</li>
+              <li>Conectores Tipo 2 y Tesla, también Tipo 1 y GB/T</li>
+              <li>Tensión, corriente y estado de la carga en pantalla</li>
+              <li>Prueba con consumo real de hasta 16 A</li>
             </ul>
             <button type="button" className="boton" onClick={pedir('testeo')}>Pedir testeo</button>
           </div>
