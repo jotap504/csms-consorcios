@@ -8,7 +8,7 @@ const { ensureAuthorized } = require('../lib/citrineAuth');
 const { runSmartChargingTest, crearEstado } = require('../services/smartChargingTest');
 
 const router = express.Router();
-const LEADS_EMAIL = process.env.LEADS_EMAIL || 'eqz839ar@gmail.com';
+const LEADS_EMAIL = process.env.LEADS_EMAIL || 'comercial@bilon.com.ar';
 const CITRINEOS_REST_URL = process.env.CITRINEOS_REST_URL || 'http://citrineos-core:8080';
 const PUBLIC_TEST_ID_TAG = 'PUBLIC-TEST';
 
@@ -126,6 +126,9 @@ router.post('/chat', async (req, res) => {
   }
 });
 
+// El formulario es publico: nada de lo que escribe el visitante entra como HTML al mail.
+const escaparHtml = (v) => String(v || '-').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 router.post('/leads', async (req, res) => {
   if (rateLimited(`lead:${req.ip}`, 10, 60 * 60 * 1000)) {
     return res.status(429).json({ error: 'Demasiados envios. Proba de nuevo en un rato.' });
@@ -136,13 +139,14 @@ router.post('/leads', async (req, res) => {
   }
   await sendMail({
     to: LEADS_EMAIL,
-    subject: `Nueva consulta BILON - ${edificio || nombre}`,
-    html: `<p><b>Nombre:</b> ${nombre}</p>
-           <p><b>Email:</b> ${email}</p>
-           <p><b>Edificio:</b> ${edificio || '-'}</p>
-           <p><b>Cocheras:</b> ${cocheras || '-'}</p>
-           <p><b>Ubicacion:</b> ${ubicacion || '-'}</p>
-           <p><b>Mensaje:</b> ${mensaje || '-'}</p>`,
+    replyTo: String(email),
+    subject: `Nueva consulta BILON - ${nombre}${ubicacion ? ` (${ubicacion})` : ''}`,
+    html: `<p><b>Nombre:</b> ${escaparHtml(nombre)}</p>
+           <p><b>Email:</b> ${escaparHtml(email)}</p>
+           <p><b>Edificio:</b> ${escaparHtml(edificio)}</p>
+           <p><b>Cocheras:</b> ${escaparHtml(cocheras)}</p>
+           <p><b>Ubicacion:</b> ${escaparHtml(ubicacion)}</p>
+           <p><b>Mensaje:</b><br>${escaparHtml(mensaje).replace(/ \| |\r?\n/g, '<br>')}</p>`,
   });
   res.status(201).json({ ok: true });
 });

@@ -29,11 +29,11 @@ function transporter() {
 }
 
 async function enviarMail({
-  to, subject, html, text, attachments = [],
+  to, subject, html, text, attachments = [], replyTo,
 }) {
   if (!mailConfigurado()) throw new Error('Mail no configurado (falta MAIL_USER/MAIL_PASSWORD).');
   return transporter().sendMail({
-    from: `BILON Smart Buildings <${MAIL_USER}>`, to, subject, html, text, attachments,
+    from: `BILON Smart Buildings <${MAIL_USER}>`, to, subject, html, text, attachments, replyTo,
   });
 }
 

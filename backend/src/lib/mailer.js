@@ -4,7 +4,7 @@
 // de log para no romper esos flujos.
 const { mailConfigurado, enviarMail } = require('../services/mail');
 
-async function sendMail({ to, subject, html }) {
+async function sendMail({ to, subject, html, replyTo }) {
   if (!mailConfigurado()) {
     console.log('--- EMAIL STUB (SMTP no configurado) ---');
     console.log(`Para: ${to}`);
@@ -13,7 +13,7 @@ async function sendMail({ to, subject, html }) {
     console.log('-----------------------------------------');
     return;
   }
-  await enviarMail({ to, subject, html });
+  await enviarMail({ to, subject, html, replyTo });
 }
 
 module.exports = { sendMail };

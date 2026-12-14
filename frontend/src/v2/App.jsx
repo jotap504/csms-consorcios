@@ -7,7 +7,7 @@ import Cuestionario from './Cuestionario.jsx';
 import foto from './tester.webp';
 
 const WHATSAPP = '5491167258498';
-const EMAIL = 'bilonpresupuestos@gmail.com';
+const EMAIL = 'comercial@bilon.com.ar';
 
 const SERVICIOS = [
   { id: 'balanceo', icono: Split, situacion: 'Somos varios y la potencia no alcanza', nombre: 'Balanceo de carga para edificios, cocheras y empresas', accion: 'Pedir propuesta' },
