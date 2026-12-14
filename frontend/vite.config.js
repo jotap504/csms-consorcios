@@ -11,6 +11,14 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, 'index.html'),
+        v2: path.resolve(import.meta.dirname, 'v2/index.html'),
+      },
+    },
+  },
   server: {
     host: true,
     port: 5173,
