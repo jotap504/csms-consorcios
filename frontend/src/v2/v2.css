@@ -104,11 +104,10 @@ select, .form input, .form textarea { width: 100%; min-height: 46px; padding: .5
 .calc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-bottom: 2rem; overflow: hidden; border: 1px solid var(--borde); border-radius: 10px; background: var(--blanco); }
 .calc-datos { display: grid; gap: 1rem; align-content: start; padding: clamp(1rem, 3vw, 2rem); border-right: 1px solid var(--borde); }
 .calc-datos h3:not(:first-child) { margin-top: .75rem; }
-.autos { display: grid; gap: .5rem; }
-.autos button { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .75rem; min-height: 52px; padding: .5rem .9rem; border: 2px solid var(--borde); border-radius: 8px; background: var(--blanco); text-align: left; transition: border-color 160ms ease, background-color 160ms ease, transform 140ms var(--salida); }
-.autos button:active { transform: scale(.98); }
-.autos small { color: var(--texto-suave); font-size: .85rem; }
-.autos button[aria-pressed='true'] { border-color: var(--azul); background: #e5effd; }
+.modelos p { font-size: .85rem; color: var(--texto-suave); }
+.modelos ul { min-height: 6.6rem; margin-top: .25rem; }
+.modelos li { display: flex; justify-content: space-between; gap: .75rem; padding: .35rem 0; border-bottom: 1px solid var(--borde); font-weight: 600; font-size: .95rem; animation: entra 260ms var(--salida); }
+.modelos b { font-weight: 400; color: var(--texto-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pila { position: relative; height: 68px; margin-right: 9px; border: 3px solid var(--tinta); border-radius: 8px; }
 .pila::after { content: ''; position: absolute; right: -11px; top: 18px; width: 8px; height: 26px; border-radius: 0 4px 4px 0; background: var(--tinta); }
 .pila span { position: absolute; inset: 4px; transform-origin: left; transition: transform 220ms var(--salida); }
@@ -275,6 +274,7 @@ select, .form input, .form textarea { width: 100%; min-height: 46px; padding: .5
 .lista li { transition: opacity 350ms ease, transform 450ms var(--salida); }
 .lista li:nth-child(2) { transition-delay: 90ms; }
 .lista li:nth-child(3) { transition-delay: 180ms; }
+.lista li:nth-child(4) { transition-delay: 270ms; }
 .oculto .lista li { opacity: 0; transform: translateX(-16px); }
 .testeo figure[data-anim] { clip-path: inset(0); transition: clip-path 800ms var(--salida); }
 .testeo figure.oculto { clip-path: inset(0 70% 0 0); }
@@ -288,7 +288,6 @@ select, .form input, .form textarea { width: 100%; min-height: 46px; padding: .5
 @media (hover: hover) and (pointer: fine) {
   .pedidos button:hover svg { transform: scale(1.15); }
   .pedidos button:hover em { transform: translateX(-4px); }
-  .autos button:not([aria-pressed='true']):hover { border-color: var(--azul); }
   .grafico label:not(.activo):hover { background: var(--gris); }
 }
 

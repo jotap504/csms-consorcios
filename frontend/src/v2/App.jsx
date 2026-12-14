@@ -12,7 +12,7 @@ const SERVICIOS = [
   { id: 'balanceo', icono: Split, situacion: 'Somos varios y la potencia no alcanza', nombre: 'Balanceo de carga para edificios, cocheras y empresas', accion: 'Pedir propuesta' },
   { id: 'estudio', icono: Gauge, situacion: 'No sé si mi edificio aguanta', nombre: 'Estudio de potencia', accion: 'Pedir estudio' },
   { id: 'cargador', icono: PlugZap, situacion: 'Quiero un cargador en mi casa o cochera', nombre: 'Cargadores, con o sin balanceo', accion: 'Cotizar cargador' },
-  { id: 'testeo', icono: ClipboardCheck, situacion: 'Ya tengo wallbox y quiero probarlo', nombre: 'Testeo de wallbox Tipo 2 y Tesla', accion: 'Pedir testeo' },
+  { id: 'testeo', icono: ClipboardCheck, situacion: 'Mi wallbox no funciona o funciona mal', nombre: 'Diagnóstico de fallas en wallbox', accion: 'Pedir diagnóstico' },
 ];
 
 const waLink = (servicio) => {
@@ -121,7 +121,7 @@ export default function App() {
         <nav aria-label="Secciones">
           <a href="#balanceo">Balanceo</a>
           <a href="#calculadora">Calculadora</a>
-          <a href="#testeo">Testeo</a>
+          <a href="#testeo">Diagnóstico</a>
           <a href="#ley">Proyecto de ley</a>
         </nav>
         <button type="button" className="boton boton-chico" onClick={pedir(servicio)}>Consultar</button>
@@ -205,14 +205,15 @@ export default function App() {
         <section id="testeo" className="testeo">
           <figure data-anim="foto"><img src={foto} alt="Tomas del equipo de prueba para conectores de carga" loading="lazy" width="1024" height="1024" /></figure>
           <div>
-            <h2>Testeamos tu wallbox funcionando</h2>
-            <p>Conectamos un equipo de prueba en el lugar del auto y verificamos que el wallbox inicie la carga y entregue energía, sin necesidad de tener el vehículo.</p>
+            <h2>¿Tu wallbox no funciona o funciona mal?</h2>
+            <p>Tenemos herramientas especializadas para diagnosticar la falla. Probamos el cargador sin necesidad de tener el auto.</p>
             <ul className="lista">
-              <li>Conectores Tipo 2 y Tesla, también Tipo 1 y GB/T</li>
-              <li>Tensión, corriente y estado de la carga en pantalla</li>
-              <li>Prueba con consumo real de hasta 16 A</li>
+              <li>No inicia la carga</li>
+              <li>La carga se corta antes de terminar</li>
+              <li>Carga más lento de lo esperado</li>
+              <li>Cargadores con conector Tipo 2 o Tesla</li>
             </ul>
-            <button type="button" className="boton" onClick={pedir('testeo')}>Pedir testeo</button>
+            <button type="button" className="boton" onClick={pedir('testeo')}>Pedir diagnóstico</button>
           </div>
         </section>
 

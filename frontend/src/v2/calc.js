@@ -2,25 +2,21 @@
 export const RENDIMIENTO = 0.9;
 export const MINIMO_KW_POR_AUTO = 1.4; // 6 A monofasico, minimo para que un auto cargue
 
-// mono/tri: kW maximos que acepta el auto en cada tipo de suministro (tri 0 = no carga en trifasica).
+// mono/tri: kW maximos que se suponen para cada tipo de auto segun el suministro del cargador.
 export const AUTOS = {
-  phev: { nombre: 'Híbrido enchufable', detalle: 'hasta 3,7 kW', min: 8, max: 30, bateria: 14, mono: 3.7, tri: 0 },
-  ev: { nombre: 'Eléctrico', detalle: 'monofásico, 7,4 kW', min: 25, max: 100, bateria: 50, mono: 7.4, tri: 0 },
-  ev3: { nombre: 'Eléctrico trifásico', detalle: '11 kW', min: 25, max: 110, bateria: 65, mono: 7.4, tri: 11 },
+  phev: { nombre: 'Híbrido enchufable', min: 8, max: 32, bateria: 18, mono: 3.7, tri: 3.7 },
+  ev: { nombre: '100 % eléctrico', min: 25, max: 105, bateria: 43, mono: 7.4, tri: 11 },
 };
 
-// fase: kW que entrega una sola fase (lo que aprovecha un auto monofasico).
 export const CARGADORES = [
-  { id: 'portatil', nombre: 'Portátil (enchufe común)', kw: 2.2, fase: 2.2, trifasico: false },
-  { id: 'w3', nombre: 'Wallbox 3,7 kW', kw: 3.7, fase: 3.7, trifasico: false },
-  { id: 'w7', nombre: 'Wallbox 7,4 kW', kw: 7.4, fase: 7.4, trifasico: false },
-  { id: 'w11', nombre: 'Wallbox 11 kW', kw: 11, fase: 3.7, trifasico: true },
-  { id: 'w22', nombre: 'Wallbox 22 kW', kw: 22, fase: 7.4, trifasico: true },
+  { id: 'portatil', nombre: 'Portátil (enchufe común)', kw: 2.2, trifasico: false },
+  { id: 'w3', nombre: 'Wallbox 3,7 kW', kw: 3.7, trifasico: false },
+  { id: 'w7', nombre: 'Wallbox 7,4 kW', kw: 7.4, trifasico: false },
+  { id: 'w11', nombre: 'Wallbox 11 kW', kw: 11, trifasico: true },
 ];
 
 export function potenciaEfectiva(auto, cargador) {
-  if (cargador.trifasico && auto.tri) return Math.min(cargador.kw, auto.tri);
-  return Math.min(cargador.fase, auto.mono);
+  return Math.min(cargador.kw, cargador.trifasico ? auto.tri : auto.mono);
 }
 
 export function horasDeCarga({ bateria, desde, hasta, potencia }) {
