@@ -685,7 +685,7 @@ function Footer() {
           <p className="text-xs text-[var(--lp-muted)]">Av. San Martin 5060, CABA</p>
           <p className="text-xs text-[var(--lp-muted)]">{language === 'en' ? 'Serving buildings in Buenos Aires City and Greater Buenos Aires (CABA & GBA)' : 'Atendemos edificios y consorcios de CABA y GBA'}</p>
           <p className="text-xs text-[var(--lp-muted)]">
-            <a href="mailto:bilonpresupuestos@gmail.com" className="hover:underline">bilonpresupuestos@gmail.com</a>
+            <a href="mailto:comercial@bilon.com.ar" className="hover:underline">comercial@bilon.com.ar</a>
           </p>
           <p className="text-xs text-[var(--lp-muted)]">© {new Date().getFullYear()} BILON. {language === 'en' ? 'Smart infrastructure for electric mobility.' : 'Infraestructura inteligente para movilidad eléctrica.'}</p>
         </div>
