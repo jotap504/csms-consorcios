@@ -41,33 +41,70 @@ export function repartir({ autos, disponible, balanceo, kwPorCargador = 7.4 }) {
   return { demanda: porAuto * cargando, cargando, porAuto, excedido: false };
 }
 
-// Una noche de ejemplo en un edificio, de 17:00 a 09:45, en pasos de 15 minutos.
+// Escena animada: una noche (18:00 a 07:00) comprimida en 40 segundos de video.
 export const LIMITE_EDIFICIO = 40;
-const CONSUMO_POR_HORA = [14, 12, 11, 10, 10, 12, 18, 26, 28, 24, 22, 23, 26, 24, 22, 22, 24, 28, 33, 36, 35, 30, 24, 18];
+export const FPS = 30;
+export const DURACION = 40;
+const HORAS_SIMULADAS = 13;
+const KW_ASCENSOR = 7;
+const KW_BOMBA = 10;
+// [segundo, piso de destino]. Piso 0 es la cochera.
+const VIAJES = [[1, 4], [6, 0], [9, 6], [13, 2], [18, 5], [23, 1], [25.5, 0], [29, 3], [34, 6], [37, 1]];
+const DURACION_VIAJE = 2.2;
+const BOMBEOS = [[4, 10], [16, 21], [27, 32]];
+const BASE = [[0, 15], [8, 17], [16, 12], [24, 8], [32, 9], [40, 15]];
 const COCHERAS = [
-  { llega: 18, sale: 31, bateria: 50, inicial: 25 },
-  { llega: 19, sale: 32, bateria: 14, inicial: 40 },
-  { llega: 20, sale: 31.5, bateria: 65, inicial: 20 },
-  { llega: 22, sale: 33, bateria: 50, inicial: 55 },
+  { llega: 0, bateria: 60, inicial: 20 },
+  { llega: 2, bateria: 50, inicial: 35 },
+  { llega: 4.5, bateria: 65, inicial: 15 },
+  { llega: 7, bateria: 60, inicial: 40 },
 ];
 
-export function simularDia() {
+const interpolar = (puntos, s) => {
+  const i = puntos.findIndex(([x]) => x > s);
+  const [x0, y0] = puntos[i - 1];
+  const [x1, y1] = puntos[i];
+  return y0 + ((y1 - y0) * (s - x0)) / (x1 - x0);
+};
+
+export function simularNoche() {
   const niveles = COCHERAS.map((c) => c.inicial);
-  return Array.from({ length: 68 }, (_, i) => {
-    const hora = 17 + i / 4;
-    const desdeHora = Math.floor(hora) % 24;
-    const t = hora % 1;
-    const edificio = CONSUMO_POR_HORA[desdeHora] * (1 - t) + CONSUMO_POR_HORA[(desdeHora + 1) % 24] * t;
-    const presentes = COCHERAS.map((c) => hora >= c.llega && hora < c.sale);
+  let tanque = 0.45;
+  let piso = 1;
+  return Array.from({ length: DURACION * FPS }, (_, i) => {
+    const s = i / FPS;
+    const viaje = VIAJES.findIndex(([inicio]) => s >= inicio && s < inicio + DURACION_VIAJE);
+    if (viaje >= 0) {
+      const [inicio, destino] = VIAJES[viaje];
+      const origen = viaje === 0 ? 1 : VIAJES[viaje - 1][1];
+      const p = (s - inicio) / DURACION_VIAJE;
+      piso = origen + (destino - origen) * p * p * (3 - 2 * p);
+    }
+    const bombeando = BOMBEOS.some(([a, b]) => s >= a && s < b);
+    tanque = Math.min(1, Math.max(0.05, tanque + (bombeando ? 0.09 : -0.06) / FPS));
+
+    const base = interpolar(BASE, s);
+    const ascensor = viaje >= 0 ? KW_ASCENSOR : 0;
+    const bomba = bombeando ? KW_BOMBA : 0;
+    const presentes = COCHERAS.map((c) => s >= c.llega);
     const esperando = presentes.map((p, n) => (p && niveles[n] < 100 ? n : -1)).filter((n) => n >= 0);
-    const r = repartir({ autos: esperando.length, disponible: LIMITE_EDIFICIO - edificio, balanceo: true });
+    const r = repartir({ autos: esperando.length, disponible: LIMITE_EDIFICIO - base - ascensor - bomba, balanceo: true });
     const autos = COCHERAS.map((c, n) => {
       const orden = esperando.indexOf(n);
       const kw = orden >= 0 && orden < r.cargando ? r.porAuto : 0;
       const frame = { presente: presentes[n], nivel: niveles[n], kw };
-      niveles[n] = Math.min(100, niveles[n] + ((kw * 0.25 * RENDIMIENTO) / c.bateria) * 100);
+      niveles[n] = Math.min(100, niveles[n] + ((kw * (HORAS_SIMULADAS / (DURACION * FPS)) * RENDIMIENTO) / c.bateria) * 100);
       return frame;
     });
-    return { hora, edificio, carga: autos.reduce((s, a) => s + a.kw, 0), autos };
+    return {
+      hora: 18 + (s / DURACION) * HORAS_SIMULADAS,
+      piso,
+      tanque,
+      base,
+      ascensor,
+      bomba,
+      carga: autos.reduce((t, a) => t + a.kw, 0),
+      autos,
+    };
   });
 }
