@@ -3,6 +3,7 @@ import { Gauge, PlugZap, Split, ClipboardCheck, MessageCircle, Check } from 'luc
 import Simulador from './Simulador.jsx';
 import Calculadora from './Calculadora.jsx';
 import Escena from './Escena.jsx';
+import Cuestionario from './Cuestionario.jsx';
 import foto from './tester.webp';
 
 const WHATSAPP = '5491167258498';
@@ -108,10 +109,12 @@ function Formulario({ servicio, setServicio }) {
 
 export default function App() {
   const [servicio, setServicio] = useState('balanceo');
+  const [preguntando, setPreguntando] = useState(null);
   useAparicion();
+  // Cada botón abre las preguntas de su servicio; el formulario de abajo queda preseleccionado.
   const pedir = (id) => () => {
     setServicio(id);
-    document.getElementById('contacto').scrollIntoView();
+    setPreguntando(id);
   };
 
   return (
@@ -124,7 +127,7 @@ export default function App() {
           <a href="#testeo">Diagnóstico</a>
           <a href="#ley">Proyecto de ley</a>
         </nav>
-        <button type="button" className="boton boton-chico" onClick={pedir(servicio)}>Consultar</button>
+        <a className="boton boton-chico" href="#contacto">Consultar</a>
       </header>
 
       <main>
@@ -285,6 +288,16 @@ export default function App() {
           <a href="/login">Acceso clientes</a>
         </p>
       </footer>
+
+      {preguntando && (
+        <Cuestionario
+          key={preguntando}
+          servicio={preguntando}
+          titulo={SERVICIOS.find((s) => s.id === preguntando).nombre}
+          whatsapp={WHATSAPP}
+          alCerrar={() => setPreguntando(null)}
+        />
+      )}
 
       <a className="wa-flotante" href={waLink(servicio)} target="_blank" rel="noreferrer" aria-label="Escribir por WhatsApp"><MessageCircle aria-hidden="true" /></a>
     </>

@@ -167,6 +167,30 @@ select, .form input, .form textarea { width: 100%; min-height: 46px; padding: .5
 .form-ok { grid-template-columns: 1fr; justify-items: start; padding: 2rem; background: var(--gris); border-radius: 10px; }
 .form-error { color: #b3261e; }
 
+.cuestionario { width: min(560px, calc(100vw - 1.5rem)); max-height: min(92svh, 820px); margin: auto; padding: 0 clamp(1rem, 4vw, 2rem) 1.5rem; overflow-y: auto; border: 0; border-radius: 12px; background: var(--blanco); color: var(--tinta); box-shadow: 0 24px 60px rgb(6 21 43 / .4); overscroll-behavior: contain; }
+.cuestionario[open] { animation: entra 220ms var(--salida); }
+.cuestionario::backdrop { background: rgb(6 21 43 / .72); }
+body:has(.cuestionario[open]) { overflow: hidden; }
+.cuestionario header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; padding-block: .75rem; border-bottom: 1px solid var(--borde); background: var(--blanco); }
+.cuestionario header p { font-size: .85rem; font-weight: 600; line-height: 1.35; color: var(--texto-suave); }
+.cuestionario header button { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border: 1px solid var(--borde); border-radius: 50%; background: none; }
+.cuestionario header svg { width: 20px; height: 20px; }
+.cuestionario h2 { font-size: 1.5rem; outline: none; }
+.opciones, .suelta { grid-column: 1 / -1; }
+.opciones { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; border: 0; }
+.opciones legend { margin-bottom: .45rem; }
+.opciones label { position: relative; }
+.opciones input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.opciones span { display: flex; align-items: center; min-height: 42px; padding: .4rem .85rem; border: 1px solid #8fa0b7; border-radius: 6px; font-weight: 500; transition: background-color 140ms ease, color 140ms ease; }
+.opciones input:checked + span { border-color: var(--tinta); background: var(--tinta); color: var(--blanco); }
+.opciones input:focus-visible + span { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.ayuda { font-weight: 400; color: var(--texto-suave); }
+.boton-whatsapp { border-color: #0f7a4f; background: #0f7a4f; }
+.cuestionario .boton:not(.boton-linea, .boton-whatsapp):hover { background: #0849ab; }
+.volver { min-height: 36px; border: 0; background: none; color: var(--texto-suave); text-decoration: underline; }
+.enviado { display: grid; justify-items: start; gap: .75rem; padding-block: 1rem; }
+.enviado > svg { width: 40px; height: 40px; color: #0f7a4f; }
+
 .pie { display: grid; gap: .75rem; padding: 2.5rem clamp(1rem, 4vw, 3rem) 6rem; background: #06152b; color: #c3d3ea; font-size: .9rem; }
 .pie img { height: 36px; width: auto; justify-self: start; }
 .pie p { display: flex; flex-wrap: wrap; gap: 1.25rem; }
@@ -174,7 +198,7 @@ select, .form input, .form textarea { width: 100%; min-height: 46px; padding: .5
 .wa-flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #0f7a4f; color: var(--blanco); box-shadow: 0 8px 20px rgb(6 21 43 / .3); }
 
 @media (hover: hover) and (pointer: fine) {
-  .boton:not(.boton-linea, .boton-claro):hover { background: #0849ab; }
+  .boton:not(.boton-linea, .boton-claro, .boton-whatsapp):hover { background: #0849ab; }
   .barra nav a:hover { color: var(--azul); }
   .pedidos li:not(.principal) button:hover { background: var(--gris); }
 }
