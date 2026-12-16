@@ -1,0 +1,46 @@
+/* Agregados de la v3 sobre v2.css */
+.perfiles { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: .75rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--borde); background: var(--gris); }
+.perfiles button { min-height: 44px; padding: .45rem 1.1rem; border: 1px solid #8fa0b7; border-radius: 6px; background: var(--blanco); font-weight: 700; font-size: .95rem; transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--salida); }
+.perfiles button:active { transform: scale(.97); }
+.perfiles button[aria-pressed='true'] { border-color: var(--tinta); background: var(--tinta); color: var(--blanco); }
+
+.normas-titulo { margin-top: 3rem; }
+.normas { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-block: 1rem 2rem; }
+.normas div { max-width: 15rem; }
+.normas dt { font-weight: 800; font-variant-numeric: tabular-nums; }
+.normas dd { font-size: .85rem; color: var(--texto-suave); }
+
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (max-width: 560px) {
+  .perfiles { flex-wrap: nowrap; gap: .35rem; padding-inline: .5rem; }
+  .perfiles button { flex: 1; padding-inline: .3rem; font-size: .8rem; line-height: 1.2; }
+  .acciones .boton { width: 100%; }
+}
+
+/* hoja para el consorcio */
+.hoja { max-width: 800px; margin: 1.5rem auto; padding: clamp(1.25rem, 5vw, 3rem); border: 1px solid var(--borde); background: var(--blanco); }
+.hoja-barra { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; max-width: 800px; margin: 1.5rem auto 0; padding-inline: 1rem; }
+.hoja header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 3px solid var(--tinta); }
+.hoja header img { height: 34px; width: auto; }
+.hoja header p { font-size: .85rem; text-align: right; color: var(--texto-suave); }
+.hoja h1 { margin-top: 1.5rem; font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.hoja h2 { margin-top: 1.5rem; font-size: 1.15rem; }
+.hoja p, .hoja li { font-size: .95rem; }
+.hoja h1 + p { margin-top: .5rem; color: var(--texto-suave); }
+.hoja h2 + p { margin-top: .5rem; }
+.hoja ol, .hoja ul { margin-top: .5rem; padding-left: 1.25rem; }
+.hoja ol { list-style: decimal; }
+.hoja ul { list-style: disc; }
+.hoja li { margin-top: .3rem; }
+.hoja footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-weight: 600; font-size: .9rem; }
+.hoja .nota { margin-top: 1rem; font-size: .8rem; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .hoja-barra { display: none; }
+  .hoja { max-width: none; margin: 0; padding: 0; border: 0; }
+  .hoja h1 { margin-top: .9rem; font-size: 20pt; }
+  .hoja h2 { margin-top: .9rem; font-size: 12pt; }
+  .hoja p, .hoja li { font-size: 10pt; line-height: 1.4; }
+}

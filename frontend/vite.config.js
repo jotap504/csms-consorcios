@@ -16,6 +16,8 @@ export default defineConfig({
       input: {
         main: path.resolve(import.meta.dirname, 'index.html'),
         v2: path.resolve(import.meta.dirname, 'v2/index.html'),
+        v3: path.resolve(import.meta.dirname, 'v3/index.html'),
+        v3consorcio: path.resolve(import.meta.dirname, 'v3/consorcio/index.html'),
       },
     },
   },

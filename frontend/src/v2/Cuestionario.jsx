@@ -60,7 +60,7 @@ function Pregunta({ p, valor, cambiar }) {
   );
 }
 
-export default function Cuestionario({ servicio, titulo, whatsapp, alCerrar }) {
+export default function Cuestionario({ servicio, titulo, whatsapp, alCerrar, origen = 'v2' }) {
   const dialogo = useRef(null);
   const [paso, setPaso] = useState(1);
   const [respuestas, setRespuestas] = useState({});
@@ -105,7 +105,7 @@ export default function Cuestionario({ servicio, titulo, whatsapp, alCerrar }) {
           edificio: respuestas.lugar,
           cocheras: respuestas.cocheras,
           ubicacion: datos.ubicacion,
-          mensaje: `[Web v2] Servicio: ${titulo}. Teléfono: ${datos.telefono || '-'}. ${lineas().join(' | ')}`,
+          mensaje: `[Web ${origen}] Servicio: ${titulo}. Teléfono: ${datos.telefono || '-'}. ${lineas().join(' | ')}`,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
